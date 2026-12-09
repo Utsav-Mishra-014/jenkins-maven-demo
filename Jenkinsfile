@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Stage 1: Source code pulled from GitLab onto node1!'
+                echo 'Stage 1: Source code pulled from GitHub onto node1!'
                 sh 'ls -la'
             }
         }
@@ -14,10 +14,11 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
-        stage('Verify JAR') {
+        stage('Docker Build') {
             steps {
-                echo 'Stage 3: Verifying generated artifact...'
-                sh 'ls -lh target/*.jar'
+                echo 'Stage 3: Building Docker Image using sh step...'
+                sh 'docker build -t my-java-app:${BUILD_NUMBER} .'
+                sh 'docker images | grep my-java-app'
             }
         }
     }
